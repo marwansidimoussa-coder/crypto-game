@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تحدي 100$ - التداول الذكي</title>
+    <style>
+        body { font-family: Tahoma; background: #0d1117; color: #fff; padding: 15px; margin: 0; }
+        .box { background: #161b22; border: 1px solid #30363d; padding: 15px; border-radius: 8px; margin-bottom: 15px; }
+        input, button { width: 100%; padding: 10px; margin-top: 8px; background: #21262d; border: 1px solid #30363d; color: #fff; border-radius: 5px; box-sizing: border-box; }
+        button { background: #238636; font-weight: bold; cursor: pointer; }
+        .wallet { color: #f0b90b; font-family: monospace; text-align: center; background: #0d1117; padding: 8px; border-radius: 4px; word-break: break-all; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 8px; border-bottom: 1px solid #30363d; text-align: center; font-size: 14px; }
+    </style>
+</head>
+<body>
+<div style="max-width: 600px; margin: auto;">
+    <h2 style="text-align: center; color: #58a6ff;">🏆 مسابقة التداول الذكي</h2>
+
+    <div class="box">
+        <p>📌 أرسل <b>5$ دوجي</b> لهاته المحفظة للمشاركة:</p>
+        <div class="wallet">DLbofEEyVgeX4WApGS8NUDhUBprz5tigsZ/div>
+    </div>
+
+    <div class="box">
+        <h3>تسجيل الدخول والتفعيل</h3>
+        <input type="text" id="name" placeholder="اسمك المستعار">
+        <input type="text" id="wallet" placeholder="عنوان محفظتك لتلقي 100$">
+        <input type="text" id="tx" placeholder="رقم معاملة التحويل (TxID)">
+        <button onclick="join()">تفعيل رصيد 1000$</button>
+    </div>
+
+    <div class="box" id="game" style="display:none;">
+        <p>رصيدك: <span id="bal" style="color:#f0b90b;">1000</span>$</p>
+        <button onclick="trade()" style="background:#1f6feb;">إجراء صفقة تداول</button>
+    </div>
+
+    <div class="box">
+        <h3>🏅 لوحة الصدارة</h3>
+        <table>
+            <tr><th>المرتبة</th><th>المتداول</th><th>الرصيد</th></tr>
+            <tbody id="board">
+                <tr style="background:#3d1c1c;"><td>🥇 1</td><td style="color:#f85149;">🤖 [السيستم الآلي - حارس الجائزة]</td><td>$999,999</td></tr>
+                <tr><td>🥈 2</td><td>CryptoKing</td><td>$1,850</td></tr>
+            </tbody>
+        </table>
+        <p id="status" style="color: #f85149; text-align: center; margin-top: 10px; font-size: 13px;">⚠️ الحصيلة أقل من 100$: السيستم يحتل المركز الأول ولا توجد جائزة حالياً!</p>
+    </div>
+</div>
+
+<script>
+    let myBal = 1000, verified = false;
+    function join() {
+        if(!document.getElementById('name').value || !document.getElementById('tx').value) {
+            alert('املأ جميع البيانات!'); return;
+        }
+        verified = true;
+        document.getElementById('game').style.display = 'block';
+        alert('تم تفعيل حسابك بـ 1000$ بنجاح!');
+    }
+    function trade() {
+        if(!verified) return;
+        myBal += Math.floor(Math.random() * 400) - 150;
+        document.getElementById('bal').innerText = myBal;
+    }
+</script>
+</body>
+</html>
